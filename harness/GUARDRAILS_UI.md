@@ -56,7 +56,7 @@ Validiert wird sie wie unten („Validator"); wo Tokens und Komponenten liegen: 
 
 Das Format ist **`version: alpha`** — die Spec kann sich ändern. Deshalb wird nicht
 aus dem Gedächtnis geschrieben: die Schema-Wahrheit kommt per `npx @google/design.md spec`
-(≈ 15 KB, on-demand, nicht im Harness dupliziert), bevor eine unbekannte Sektion,
+(≈ 28 KB ab 0.5.0, on-demand, nicht im Harness dupliziert), bevor eine unbekannte Sektion,
 ein Sub-Token oder ein Theme-Modus entsteht. Angenommene Syntax ist genauso eine
 Erfindung wie ein angenommener Farbwert.
 
@@ -70,7 +70,7 @@ omitted:
     reason: "No rounded corners defined in brand book"
 ```
 Das ist die maschinenlesbare Form von „Lücke benannt statt erfunden". (Beobachtet an
-0.3.0 und 0.4.0: die Lint-Meldung wechselt von „will fall back to agent defaults" zu
+0.3.0 bis 0.5.0: die Lint-Meldung wechselt von „will fall back to agent defaults" zu
 „intentionally omitted" — beide bleiben `info`, es unterdrückt also keine Severity,
 sondern dokumentiert die Absicht. Nicht zu verwechseln mit dem Fall weiter unten, dass
 das Projekt **gar keine** `DESIGN.md` hat.)
@@ -100,7 +100,7 @@ per Drift-Test zu vergleichen ist keine Token-Auflösung.
 **Validator `@google/design.md` — der Exit-Code allein belegt nichts.** Liegt eine
 `DESIGN.md` vor, gehören `lint` **und** `export` ins Gate (Node/`npx` vorausgesetzt;
 Version im Projekt pinnen, `npx @google/design.md@<geprüfte Version>` — die Angaben
-hier sind an 0.3.0 und 0.4.0 verifiziert):
+hier sind an 0.4.0 und 0.5.0 verifiziert):
 - **`lint DESIGN.md`:** strukturelle Fehler → Exit 1, ein **Kontrast-Verstoß** kommt
   nur als `warning` bei **Exit 0**. Die `findings` lesen und Kontrast-Warnungen als
   blockierend behandeln (oder `warnings > 0` selbst zum Fehler machen).
@@ -111,15 +111,20 @@ hier sind an 0.3.0 und 0.4.0 verifiziert):
   jede populierte Sektion muss ihre Familie emittieren (`colors` → `--color-*`,
   `typography.<n>.fontFamily` → `--font-*`, `.fontSize` → `--text-*`, `rounded` →
   `--radius-*`, `spacing` → `--spacing-*`); fehlt eine, ist die Front-Matter falsch
-  geformt, obwohl der Export mit Exit 0 läuft. Ausnahme: `components` emittiert in
-  keinem Target — Limitation, kein Fehler, nicht durch Löschen „reparieren".
+  geformt, obwohl der Export mit Exit 0 läuft. Ausnahmen: `components` emittiert in
+  keinem Target, `motion` (ab 0.5.0) nur in `json-tailwind` — Limitation, kein Fehler,
+  nicht durch Löschen „reparieren".
 - **`components`-Sub-Tokens nur aus dem Schema** (`backgroundColor`, `textColor`,
   `typography`, `rounded`, `padding`, `size`, `height`, `width`). Ein erfundener Name
   gibt `warning` bei Exit 0, und weil `components` nirgends exportiert wird, ist der
   Lint die einzige Prüfung dafür.
 - **`lint` grün belegt keine exportierbare Datei:** ein Token-Name, der
   `^[a-zA-Z0-9][a-zA-Z0-9-]*$` verletzt, passiert `lint` mit Exit 0 und bricht
-  `export` mit `INVALID_TOKEN_NAME` und Exit 1.
+  `export --format css-tailwind` mit `INVALID_TOKEN_NAME` und Exit 1. `json-tailwind`
+  und `dtcg` exportieren ihn mit Exit 0, dort fällt er nicht auf.
+- **Doppelter Top-Level-Key** (Front-Matter und YAML-Codeblock): die Spec nennt es
+  Error, `lint` meldet nur `warning` bei Exit 0, und `css-tailwind` lieferte in
+  der Probe ein leeres `@theme` bei Exit 0.
 - **`diff <alt> DESIGN.md`** vor dem Ersetzen einer bestehenden `DESIGN.md`: JSON mit
   `tokens` (`added`/`removed`/`modified` je Gruppe), `findings` und **`regression`**
   (Exit 0) — der `regression`-Key zeigt, ob eine akzeptierte Entscheidung still

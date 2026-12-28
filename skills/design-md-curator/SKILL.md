@@ -88,9 +88,10 @@ npx @google/design.md spec
   einzige Prüfung dafür.
 - Jeder Token-Name matcht `^[a-zA-Z0-9][a-zA-Z0-9-]*$`. Flach halten:
   `background-primary`, nicht `background.primary` oder `Background_Primary`.
-  **Verifiziert an 0.3.0 und 0.4.0:** das erzwingt der **`export`** (`INVALID_TOKEN_NAME`,
-  Exit **1**) — der `lint` derselben Datei läuft mit Exit **0** durch. Der Lint allein
-  belegt also keine exportierbare Datei.
+  **Verifiziert an 0.4.0 und 0.5.0:** das erzwingt nur
+  **`export --format css-tailwind`** (`INVALID_TOKEN_NAME`, Exit **1**). Der `lint`
+  derselben Datei und die Targets `json-tailwind` und `dtcg` laufen mit Exit **0** durch.
+  Der Lint allein belegt also keine exportierbare Datei.
 - Sektion nur anlegen, wenn eine belegende Quelle das System auch benennt. Keine
   Token-Namen, um Implementierungswerte zu sortieren.
 - Absichtlich fehlende Sektion → `omitted:` mit Grund, statt stillschweigend weglassen.
@@ -128,8 +129,8 @@ Sub-Tokens kommen als `warning` bei Exit 0. Und jede populierte Token-Sektion mu
 Familie im Export emittieren (`colors` → `--color-*`, `typography` → `--font-*`/
 `--text-*`, `rounded` → `--radius-*`, `spacing` → `--spacing-*`); fehlt eine, ist die
 Front-Matter falsch geformt. **Verifizierte Ausnahme:** `components` emittiert unter
-keinem Target — Token-Ebenen können es nicht darstellen. Das ist eine Limitation, die
-gemeldet wird; die Sektion wird nicht gelöscht, um den Export glatt zu bekommen.
+keinem Target — Token-Ebenen können es nicht darstellen; `motion` (ab 0.5.0) nur unter
+`json-tailwind`. Das ist eine Limitation, die gemeldet wird; die Sektion wird nicht gelöscht, um den Export glatt zu bekommen.
 
 Beim **Update** einer bestehenden Datei zusätzlich:
 

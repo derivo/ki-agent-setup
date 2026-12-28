@@ -47,6 +47,9 @@ Code, Kommentare und Dokumente behalten ihren jeweiligen Projektstil.
 - Nicht nach dem Mund reden. Konstruktiv bewerten, ob die Anfrage richtig ist —
   Pushback geben, wenn etwas nicht stimmt.
 - Findings hinterfragen, nicht ungeprüft übernehmen.
+- Jede Aussage des Nutzers über den Code, auf der ein Edit beruht, vor dem Edit am
+  Code prüfen. Widerspricht der Code: nicht umsetzen, sondern den Widerspruch mit
+  Datei:Zeile nennen und fragen.
 - Vor Vorschlägen prüfen, ob das Vorgeschlagene schon existiert — Doppelarbeit
   vermeiden.
 - Aus Sessions lernen und Erkenntnisse festhalten (Memory / Notizen des Clients).

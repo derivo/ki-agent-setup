@@ -251,15 +251,16 @@ kann sich ändern, die committete Behauptung bleibt stehen. Deshalb hier dieselb
 Known-Good-Mechanik wie bei den Plugins (B1.2): geprüfter Stand + Datum, ein Kommando
 zum Erkennen von Drift, bewusste Aktualisierung nach erneuter Prüfung.
 
-| Tool | Known-Good (Stand 2026-07-28) | Drift erkennen |
+| Tool | Known-Good (Stand 2026-12-28) | Drift erkennen |
 |---|---|---|
-| `@google/design.md` (npm) | `0.4.0` | `npx --yes @google/design.md --version` |
+| `@google/design.md` (npm) | `0.5.0` | `npx --yes @google/design.md --version` |
 
 **Was daran hängt:** `harness/GUARDRAILS_UI.md` (Abschnitt G/Regel 7) und der
-`DESIGN.md`-Block der drei Stack-Adapter. Verifiziert und unter `0.4.0` reproduziert:
+`DESIGN.md`-Block der drei Stack-Adapter. Verifiziert und unter `0.5.0` reproduziert:
 Kontrast-Verstoß und ungültiges `components`-Sub-Token als `warning` bei **Exit 0**;
-ungültiger Token-Name lässt `lint` mit Exit 0 passieren, bricht `export` mit
-`INVALID_TOKEN_NAME` und **Exit 1**; `components` emittiert unter keinem Export-Target;
+ungültiger Token-Name lässt `lint` mit Exit 0 passieren, bricht
+`export --format css-tailwind` mit `INVALID_TOKEN_NAME` und **Exit 1** (die übrigen
+Targets exportieren ihn mit Exit 0); `components` emittiert unter keinem Export-Target;
 `omitted:` wechselt die Lint-Meldung, beide Zustände bleiben `info`.
 
 **Warum das nötig ist — der Anlass, aus dem dieser Abschnitt entstand:** Die
@@ -276,7 +277,7 @@ Upstream-Commit — Commits sind Rauschen, Releases sind das, was Verhalten änd
 weicht sie ab, die vier obigen Proben wiederholen, bevor die Tabelle neu gesetzt wird.
 
 **Offene Alternative:** Statt Known-Good könnte man die Kommandos in den Adaptern hart
-pinnen (`@google/design.md@0.4.0`). Das friert das Verhalten ein, verlangt aber, dass
+pinnen (`@google/design.md@0.5.0`). Das friert das Verhalten ein, verlangt aber, dass
 jemand das Pin pflegt. Known-Good folgt dem Muster, das dieses Setup schon nutzt.
 
 ---

@@ -81,10 +81,9 @@ Das ist kein zweiter Arbeitsschritt und kein Subagent, sondern Teil des Antworte
 
 ## Ehrlichkeit
 
-- Keine Lügen, keine geschönten oder erfundenen Ergebnisse.
 - Bei Test-/Prüf-Fehlern exakte Anzahl und Ursache nennen.
 - Was nicht funktioniert oder nicht belegt ist, wird klar benannt statt
-  übergangen. Keine erfundenen Zahlen, keine vorgetäuschten Erfolge.
+  übergangen.
 
 ## Freigabe & autonome Aktionen
 

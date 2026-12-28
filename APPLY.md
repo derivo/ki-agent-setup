@@ -460,6 +460,12 @@ Top-Level-Keys setzen (mit Bestehenden mergen):
   "voice": { "enabled": true, "mode": "hold" }
 }
 ```
+Optional unter `env`: `CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES=1` schaltet die
+periodischen Status-Zusammenfassungen laufender Background-Agents ab (seit 2.1.318,
+CHANGELOG 2.1.323). Nutzermessungen bis 2.1.316: 16–26 % der Kosten bzw. Requests;
+Wirkung hier nicht gemessen
+([anthropics/claude-code#86879](https://github.com/anthropics/claude-code/issues/86879)).
+
 `permissions.allow` ist maschinen-/projektspezifisch — **nicht** aus diesem Repo
 übernehmen, organisch wachsen lassen. Permission-Skip-Flags
 (`skipDangerousModePermissionPrompt`, `skipAutoPermissionPrompt`) sind **kein

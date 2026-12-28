@@ -80,9 +80,11 @@ Nicht mehr Background-Agents parallel als nötig.
 
 ## Verifikation — kein Doppel-Check auf eigene Arbeit
 
-Ein Modell-Review trennt richtigen von falschem Code kaum: Claude-Reviewer
-akzeptierten 77–95 % falscher Implementierungen, auch mit eigenen Tests
-([arXiv 2611.02207](https://arxiv.org/abs/2611.02207), Preprint, 10 Modelle). Deshalb **kein
+Ein Modell-Review ist kein verlässliches Gate: Opus 5.5 akzeptierte auf Effort
+`high` 41 % der falschen Patches, `max` fand nicht mehr als `high`
+([arXiv 2611.33639](https://arxiv.org/abs/2611.33639), Preprint, teils
+präregistriert, 90 Patches; ältere Messung mit 77–95 %:
+[arXiv 2611.02207](https://arxiv.org/abs/2611.02207)). Deshalb **kein
 zusätzlicher Verifikations-Subagent** auf die eigene Arbeit und kein separater
 Nachprüf-Schritt „zur Sicherheit". Subagents sind für echte Parallelarbeit
 (breite Recherche, unabhängige Tracks) — nicht zum Nachrechnen dessen, was du
